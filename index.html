@@ -1,0 +1,3556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ======================================================================
+     HOW TO USE THIS FILE  (READ ME FIRST)
+     ----------------------------------------------------------------------
+     1. Search (Ctrl+F) for   "EDIT"          -> places where you change text.
+     2. Search (Ctrl+F) for   "ADD YOUR IMAGE" -> places where you add photos.
+     3. Search (Ctrl+F) for   "SETTINGS"       -> phone numbers, form saving.
+     4. Keep this file (index.html) and your "images" folder side by side:
+
+          your-website-folder/
+          ├── index.html          (this file)
+          └── images/
+              ├── logo.png        (YOUR LOGO - save the original file with this name)
+              ├── hero.jpg        (big top banner photo)
+              ├── about-1.jpg     (about section photo 1)
+              ├── about-2.jpg     (about section photo 2)
+              ├── kitchens/       (k1.jpg, k2.jpg ...)
+              ├── wardrobes/      (w1.jpg, w2.jpg ...)
+              └── ... etc (names are written next to each image below)
+
+     CONTACT RULES USED IN THIS SITE
+       * WhatsApp (7723888827)  -> always at the TOP (header + floating button)
+       * Calling  (7723888827)  -> always at the BOTTOM (floating button + footer)
+     ====================================================================== -->
+
+    <!-- EDIT: text shown in the browser tab and used by Google -->
+    <meta
+      name="description"
+      content="Luxon Modular — modular kitchens, wardrobes, TV units and custom furniture. Think Outside the Box. Build Inside."
+    />
+    <title>Luxon Modular — Think Outside the Box. Build Inside.</title>
+
+    <!-- Google Fonts (Playfair Display = headings, DM Sans = body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ======================================================================
+   CSS = the DESIGN (colours, sizes, animations). You rarely need to edit
+   this, except the COLOURS in ":root" just below.
+   ====================================================================== */
+
+      /* ---------- RESET: removes default browser spacing ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f4efe7;
+        color: #2c2722;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      /* ---------- COLOURS: change these to re-theme the whole site ---------- */
+      :root {
+        --beige: #f4efe7; /* page background */
+        --cream: #faf7f1; /* light sections */
+        --sand: #ded1bf; /* soft accent */
+        --brown: #4a382b; /* main brown */
+        --dark: #211c17; /* dark sections */
+        --gold: #c9a227; /* highlight colour (buttons, numbers) */
+        --gold-soft: #e6c65c;
+        --muted: #756b61; /* grey-brown paragraph text */
+        --border: rgba(74, 56, 43, 0.15);
+        --wa: #25d366; /* WhatsApp green */
+        --container: 1240px; /* max width of content */
+        --radius: 6px; /* rounded corners */
+      }
+      .container {
+        width: min(90%, var(--container));
+        margin-inline: auto;
+      }
+      .section {
+        padding: 110px 0;
+        position: relative;
+      }
+      .eyebrow {
+        color: var(--brown);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .section-title {
+        max-width: 760px;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.3rem, 5vw, 4.6rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .section-description {
+        max-width: 580px;
+        margin-top: 24px;
+        color: var(--muted);
+      }
+      em.gold {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      /* ---------- PRELOADER: spinning cube shown for ~1 second at start ---------- */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: var(--dark);
+        display: grid;
+        place-items: center;
+        transition:
+          opacity 0.7s ease,
+          visibility 0.7s ease;
+      }
+      .preloader.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .pre-wrap {
+        perspective: 600px;
+        text-align: center;
+        color: #fff;
+      }
+      .pre-cube {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spin 2s linear infinite;
+      }
+      .pre-cube i {
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--gold);
+        background: rgba(201, 162, 39, 0.08);
+      }
+      .pre-cube i:nth-child(1) {
+        transform: translateZ(30px);
+      }
+      .pre-cube i:nth-child(2) {
+        transform: rotateY(90deg) translateZ(30px);
+      }
+      .pre-cube i:nth-child(3) {
+        transform: rotateY(180deg) translateZ(30px);
+      }
+      .pre-cube i:nth-child(4) {
+        transform: rotateY(-90deg) translateZ(30px);
+      }
+      .pre-cube i:nth-child(5) {
+        transform: rotateX(90deg) translateZ(30px);
+      }
+      .pre-cube i:nth-child(6) {
+        transform: rotateX(-90deg) translateZ(30px);
+      }
+      .pre-text {
+        margin-top: 40px;
+        font-family: "Playfair Display", serif;
+        letter-spacing: 0.3em;
+        font-size: 0.9rem;
+        color: var(--sand);
+        text-transform: uppercase;
+      }
+      @keyframes spin {
+        to {
+          transform: rotateX(360deg) rotateY(360deg);
+        }
+      }
+
+      /* ---------- Gold scroll-progress bar (top) + glow that follows the mouse ---------- */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+        z-index: 200;
+      }
+      .cursor-glow {
+        position: fixed;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 1;
+        background: radial-gradient(
+          circle,
+          rgba(201, 162, 39, 0.16),
+          transparent 65%
+        );
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s;
+        opacity: 0;
+      }
+
+      /* ---------- HEADER / NAVIGATION ---------- */
+      .site-header {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        left: 0;
+        width: 100%;
+        color: #fff;
+      }
+      /* the dark glass background is drawn by ::before (NOT on the header itself),
+   because "backdrop-filter" on the header would break the full-screen mobile menu */
+      .site-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: rgba(33, 28, 23, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .site-header.scrolled::before {
+        opacity: 1;
+      }
+      .nav {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      /* ---------- LOGO (your original logo image, shown exactly as it is - no edits/filters) ---------- */
+      .logo {
+        display: block;
+        flex-shrink: 0;
+        line-height: 0;
+      }
+      .logo img {
+        height: 68px;
+        width: 68px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        object-fit: contain;
+        image-rendering: auto;
+      }
+      .site-header.scrolled .logo img {
+        height: 56px;
+        width: 56px;
+        transition: 0.3s;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        list-style: none;
+        font-size: 0.9rem;
+      }
+      .nav-links a {
+        position: relative;
+      }
+      .nav-links a:not(.nav-wa)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -7px;
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: width 0.3s;
+      }
+      .nav-links a:not(.nav-wa):hover::after {
+        width: 100%;
+      }
+      .nav-wa {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--wa);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        animation: pulse 2.4s infinite;
+      }
+      .nav-wa svg {
+        width: 18px;
+        height: 18px;
+        fill: #fff;
+      }
+      .menu-button {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1.6rem;
+        z-index: 130;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* ---------- HERO (first big screen) ---------- */
+      .hero {
+        min-height: 100svh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 20% 20%,
+          #4a382b 0%,
+          #2a221b 45%,
+          #171310 100%
+        );
+      }
+      /* ADD YOUR IMAGE: hero photo path is set here -> images/hero.jpg
+   (if the file does not exist, the dark gradient above is shown) */
+      .hero-bg {
+        position: absolute;
+        inset: -5%;
+        background: url("images/hero.jpg") center/cover no-repeat;
+        opacity: 0.35;
+        will-change: transform;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(23, 19, 16, 0.85),
+          rgba(23, 19, 16, 0.3)
+        );
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        padding: 140px 0 100px;
+        max-width: 760px;
+      }
+      .hero-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        color: var(--gold-soft);
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 7vw, 6rem);
+        line-height: 0.98;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+      }
+      .hero-title .line {
+        display: block;
+        overflow: hidden;
+      }
+      .hero-title .line span {
+        display: inline-block;
+        transform: translateY(110%);
+        animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      .hero-title .line:nth-child(2) span {
+        animation-delay: 0.15s;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(0);
+        }
+      }
+      .hero-text {
+        max-width: 520px;
+        margin-top: 28px;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 36px;
+      }
+
+      /* ---------- BUTTONS (gold shine animation on hover) ---------- */
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 28px;
+        border-radius: 50px;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: #1d1710;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(201, 162, 39, 0.35);
+      }
+      .button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.7s;
+      }
+      .button:hover::before {
+        left: 140%;
+      }
+      .button-light {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.7);
+      }
+      .button-light:hover {
+        background: #fff;
+        color: var(--dark);
+      }
+      .button-wa {
+        background: var(--wa);
+        border-color: var(--wa);
+        color: #fff;
+      }
+      .button svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      /* ---------- FLOATING 3D CUBES + GLOWING ORBS (hero + contact section) ---------- */
+      .floaters {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        perspective: 900px;
+      }
+      .cube {
+        position: absolute;
+        transform-style: preserve-3d;
+        animation:
+          cubeSpin linear infinite,
+          floatY ease-in-out infinite;
+      }
+      .cube i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(230, 198, 92, 0.55);
+        background: rgba(201, 162, 39, 0.06);
+      }
+      .cube i:nth-child(1) {
+        transform: translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(2) {
+        transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(3) {
+        transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(4) {
+        transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(5) {
+        transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(6) {
+        transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+      }
+      @keyframes cubeSpin {
+        to {
+          rotate: 1 1 0 360deg;
+        }
+      }
+      @keyframes floatY {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -40px;
+        }
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.35;
+        animation: orbMove 14s ease-in-out infinite alternate;
+      }
+      @keyframes orbMove {
+        to {
+          transform: translate(60px, -50px) scale(1.2);
+        }
+      }
+      .scroll-indicator {
+        position: absolute;
+        right: 4%;
+        bottom: 50px;
+        z-index: 3;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        writing-mode: vertical-rl;
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(10px);
+        }
+      }
+
+      /* ---------- MOVING TAGLINE STRIP ---------- */
+      .marquee {
+        background: var(--gold);
+        color: #1d1710;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 18px 0;
+        margin: 0;
+        position: relative;
+        z-index: 5;
+      }
+
+      .marquee-track {
+        display: inline-flex;
+        gap: 50px;
+        animation: scrollX 28s linear infinite;
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-style: italic;
+      }
+      .marquee-track span::after {
+        content: "◆";
+        margin-left: 50px;
+        font-size: 0.8rem;
+        font-style: normal;
+      }
+      @keyframes scrollX {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- STATS ---------- */
+      .stats {
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat {
+        padding: 60px 30px;
+        text-align: center;
+        border-right: 1px solid var(--border);
+      }
+      .stat:last-child {
+        border-right: 0;
+      }
+      .stat-number {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 5vw, 5rem);
+        line-height: 1;
+        color: var(--brown);
+        display: block;
+      }
+      .stat-label {
+        margin-top: 12px;
+        color: var(--muted);
+      }
+
+      /* ---------- ABOUT (two floating photo cards) ---------- */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .about-visual {
+        position: relative;
+        height: 560px;
+      }
+      .about-card {
+        position: absolute;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(40, 30, 20, 0.25);
+      }
+      .about-card.a {
+        inset: 0 22% 14% 0;
+        background: linear-gradient(135deg, #6b5442, #2a221b);
+      }
+      .about-card.b {
+        inset: 30% 0 0 38%;
+        background: linear-gradient(135deg, #c9a227, #8a6d12);
+        animation: floatCard 6s ease-in-out infinite;
+      }
+      .about-card img {
+        height: 100%;
+      }
+      .about-badge {
+        position: absolute;
+        left: -10px;
+        bottom: 30px;
+        background: var(--dark);
+        color: #fff;
+        padding: 22px 26px;
+        border-radius: var(--radius);
+        z-index: 3;
+        animation: floatCard 5s ease-in-out infinite reverse;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+      .about-badge strong {
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        color: var(--gold);
+        display: block;
+        line-height: 1;
+      }
+      @keyframes floatCard {
+        50% {
+          transform: translateY(-18px);
+        }
+      }
+
+      /* ---------- FURNITURE CATEGORIES (vertical list, each with a sideways image slider) ---------- */
+      .categories {
+        background: var(--dark);
+        color: #fff;
+        overflow: hidden;
+      }
+      .categories .eyebrow {
+        color: var(--sand);
+      }
+      .category-intro {
+        max-width: 760px;
+        margin-bottom: 70px;
+      }
+      .category-section {
+        padding: 65px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .category-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 32px;
+      }
+      .category-meta {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .category-number {
+        color: var(--gold);
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+      }
+      .category-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .category-description {
+        max-width: 440px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 0.95rem;
+      }
+      /* the sideways slider: each .gallery-card is ~38% of the width */
+      .category-gallery {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(320px, 38%);
+        gap: 22px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 20px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: #806b59 transparent;
+        cursor: grab;
+      }
+      .category-gallery:active {
+        cursor: grabbing;
+      }
+      .category-gallery::-webkit-scrollbar {
+        height: 5px;
+      }
+      .category-gallery::-webkit-scrollbar-thumb {
+        background: #806b59;
+      }
+      .gallery-card {
+        scroll-snap-align: start;
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .gallery-card:hover {
+        transform: translateY(-10px);
+      } /* card lifts on hover */
+      .gallery-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        height: 480px;
+        background: linear-gradient(135deg, #3a2f26, #1b1713);
+      }
+      .gallery-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.14) 50%,
+          transparent 65%
+        );
+        transform: translateX(-100%);
+        transition: transform 0.9s;
+      }
+      .gallery-card:hover .gallery-frame::after {
+        transform: translateX(100%);
+      } /* shine sweep */
+      .gallery-image {
+        width: 100%;
+        height: 100%;
+        transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .gallery-card:hover .gallery-image {
+        transform: scale(1.08);
+      } /* slow zoom */
+      .gallery-caption {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.82rem;
+      }
+      .gallery-scroll-note {
+        margin-top: 16px;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: inline-block;
+        animation: nudge 1.8s ease-in-out infinite;
+      }
+      @keyframes nudge {
+        50% {
+          transform: translateX(10px);
+        }
+      }
+
+      /* ---------- WHY CHOOSE US ---------- */
+      .why-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 90px;
+      }
+      .why-list {
+        border-top: 1px solid var(--border);
+      }
+      .why-item {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 20px;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--border);
+        transition:
+          padding-left 0.4s,
+          background 0.4s;
+      }
+      .why-item:hover {
+        padding-left: 20px;
+        background: linear-gradient(
+          90deg,
+          rgba(201, 162, 39, 0.12),
+          transparent
+        );
+      }
+      .why-number {
+        color: var(--gold);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .why-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 400;
+      }
+      .why-text {
+        margin-top: 8px;
+        color: var(--muted);
+      }
+
+      /* ---------- PROCESS (4 steps) ---------- */
+      .process {
+        background: #e7ddd0;
+        overflow: hidden;
+      }
+      .process-grid {
+        margin-top: 65px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .process-item {
+        padding: 25px;
+        border-left: 1px solid var(--border);
+        transition:
+          transform 0.4s,
+          background 0.4s;
+      }
+      .process-item:hover {
+        transform: translateY(-12px);
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .process-number {
+        color: var(--gold);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .process-title {
+        margin-top: 60px;
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 400;
+      }
+      .process-text {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* ---------- TESTIMONIAL ---------- */
+      .testimonial {
+        max-width: 900px;
+        margin: 70px auto 0;
+        text-align: center;
+      }
+      .quote-mark {
+        font-family: "Playfair Display", serif;
+        color: var(--gold);
+        font-size: 5rem;
+        line-height: 0.6;
+      }
+      .quote {
+        margin-top: 25px;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.7rem, 4vw, 3.2rem);
+        line-height: 1.2;
+      }
+      .customer {
+        margin-top: 25px;
+        color: var(--muted);
+      }
+
+      /* ---------- CONTACT / CTA ---------- */
+      .cta {
+        padding: 130px 0;
+        background: var(--brown);
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta .container {
+        position: relative;
+        z-index: 3;
+      }
+      .cta-title {
+        max-width: 900px;
+        margin-inline: auto;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 6vw, 5.6rem);
+        line-height: 1;
+        font-weight: 400;
+      }
+      .cta-text {
+        max-width: 550px;
+        margin: 25px auto 35px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+      }
+
+      /* ---------- FOOTER ---------- */
+      .site-footer {
+        background: #171310;
+        color: #fff;
+        padding: 70px 0 100px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.3fr;
+        gap: 50px;
+      }
+      .footer-logo-img {
+        width: 190px;
+        height: 190px;
+        border-radius: 10px;
+        object-fit: contain;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      }
+      /* big floating logo card in the hero */
+      .hero-logo {
+        position: absolute;
+        z-index: 3;
+        right: 7%;
+        top: 50%;
+        width: clamp(260px, 30vw, 460px);
+        translate: 0 -50%;
+        animation: floatCard 6s ease-in-out infinite;
+      }
+      .hero-logo img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1/1;
+        border-radius: 14px;
+        box-shadow:
+          0 40px 90px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(230, 198, 92, 0.35);
+      }
+      .footer-description {
+        max-width: 350px;
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .footer-heading {
+        margin-bottom: 18px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+      }
+      .footer-links {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-call {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        padding: 12px 22px;
+        border: 1px solid var(--gold);
+        border-radius: 50px;
+        color: var(--gold);
+        transition: 0.3s;
+        font-weight: 600;
+      }
+      .footer-call:hover {
+        background: var(--gold);
+        color: #1d1710;
+      }
+      .footer-bottom {
+        margin-top: 60px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.8rem;
+      }
+
+      /* ---------- FLOATING BUTTONS ----------
+   WhatsApp = TOP right  |  Call = BOTTOM left  |  Call-back popup = BOTTOM right */
+      .fab-wa {
+        position: fixed;
+        right: 20px;
+        top: 100px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--wa);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        animation:
+          pulse 2.4s infinite,
+          floatBtn 4s ease-in-out infinite;
+      }
+      .fab-wa svg {
+        width: 20px;
+        height: 20px;
+        fill: #fff;
+      }
+      @keyframes floatBtn {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .fab-call {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--dark);
+        color: #fff;
+        border: 1px solid var(--gold);
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        animation: floatBtn 4.5s ease-in-out infinite;
+      }
+      .fab-call svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--gold);
+      }
+      .fab-enquire {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 90;
+        background: var(--gold);
+        color: #1d1710;
+        border: 0;
+        padding: 14px 22px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4);
+        animation: floatBtn 5s ease-in-out infinite;
+      }
+
+      /* ---------- POPUP FORM ---------- */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(15, 12, 10, 0.7);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s;
+      }
+      .modal.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-box {
+        width: min(460px, 100%);
+        background: var(--cream);
+        border-radius: 14px;
+        padding: 38px 34px;
+        position: relative;
+        transform: translateY(40px) scale(0.95);
+        transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+        overflow: hidden;
+      }
+      .modal.open .modal-box {
+        transform: none;
+      }
+      .modal-box::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(201, 162, 39, 0.4),
+          transparent 70%
+        );
+      }
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        border: 0;
+        background: transparent;
+        font-size: 1.6rem;
+        cursor: pointer;
+        color: var(--muted);
+        line-height: 1;
+      }
+      .modal h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.9rem;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .modal p.sub {
+        color: var(--muted);
+        margin: 8px 0 22px;
+        font-size: 0.95rem;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--brown);
+        margin-bottom: 6px;
+      }
+      .field input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fff;
+        outline: 0;
+        transition:
+          border 0.3s,
+          box-shadow 0.3s;
+      }
+      .field input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18);
+      }
+      .modal .button {
+        width: 100%;
+      }
+      .or {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin: 14px 0;
+        position: relative;
+      }
+      .or::before,
+      .or::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 38%;
+        height: 1px;
+        background: var(--border);
+      }
+      .or::before {
+        left: 0;
+      }
+      .or::after {
+        right: 0;
+      }
+      .thanks {
+        display: none;
+        text-align: center;
+        padding: 20px 0;
+      }
+      .thanks .tick {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--wa);
+        margin: 0 auto 18px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 2rem;
+        animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+      }
+      .modal.sent form,
+      .modal.sent .or,
+      .modal.sent .wa-direct,
+      .modal.sent .modal-head {
+        display: none;
+      }
+      .modal.sent .thanks {
+        display: block;
+      }
+
+      /* ---------- SCROLL-REVEAL: elements with class "reveal" fade/slide in when scrolled to ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.left {
+        transform: translateX(-60px);
+      }
+      .reveal.right {
+        transform: translateX(60px);
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      } /* small delays so items appear one after another */
+
+      /* ---------- TABLET (screens up to 900px) ---------- */
+      @media (max-width: 900px) {
+        .section {
+          padding: 80px 0;
+        }
+        /* MENU BUTTON: sits at the far RIGHT, vertically centred in the header */
+        .nav {
+          position: relative;
+          gap: 0;
+        }
+        .nav nav {
+          position: absolute;
+          width: 0;
+          height: 0;
+        } /* nav takes no space, so the button is not pushed to the middle */
+        .menu-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          margin-left: auto;
+          font-size: 1.7rem;
+          line-height: 1;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.08);
+        }
+        .nav-links {
+          position: fixed;
+          inset: 0;
+          z-index: 120;
+          background: var(--dark);
+          flex-direction: column;
+          justify-content: center;
+          gap: 28px;
+          transform: translateX(100%);
+          transition: transform 0.35s;
+          font-size: 1.2rem;
+          padding: 20px;
+        }
+        .nav-links.active {
+          transform: none;
+        }
+        .hero-logo {
+          display: none;
+        }
+        .logo img {
+          height: 58px;
+          width: 58px;
+        }
+        .about-grid,
+        .why-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .about-visual {
+          height: 440px;
+        }
+        .category-top {
+          display: block;
+        }
+        .category-description {
+          margin-top: 18px;
+        }
+        .category-gallery {
+          grid-auto-columns: 55%;
+        }
+        .gallery-frame {
+          height: 420px;
+        }
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      /* ---------- PHONE (screens up to 600px) ---------- */
+      @media (max-width: 600px) {
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .button {
+          width: 100%;
+        }
+        .scroll-indicator {
+          display: none;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          padding: 35px 20px;
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+        .stat:last-child {
+          border-bottom: 0;
+        }
+        .category-gallery {
+          grid-auto-columns: 82%;
+          gap: 15px;
+        }
+        .gallery-frame {
+          height: 380px;
+        }
+        .why-item {
+          grid-template-columns: 35px 1fr;
+          gap: 10px;
+        }
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
+        .process-item {
+          border-left: 0;
+          border-bottom: 1px solid var(--border);
+          padding: 25px 0;
+        }
+        .process-title {
+          margin-top: 30px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          margin-top: 45px;
+        }
+        .fab-wa span {
+          display: none;
+        }
+        .fab-wa {
+          padding: 13px;
+          top: 92px;
+          right: 14px;
+        }
+        .fab-call {
+          left: 12px;
+          bottom: 14px;
+          padding: 12px 16px;
+        }
+        .fab-enquire {
+          right: 12px;
+          bottom: 14px;
+          padding: 13px 18px;
+        }
+        .nav-wa {
+          display: none;
+        }
+        .nav-links.active .nav-wa {
+          display: inline-flex;
+        }
+        .about-badge {
+          left: 0;
+        }
+      }
+      /* ---------- EXTRA SCREEN-SIZE FIXES ---------- */
+      /* very small phones (up to 400px) */
+      @media (max-width: 400px) {
+        .container {
+          width: 92%;
+        }
+        .section {
+          padding: 60px 0;
+        }
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .logo img {
+          height: 52px;
+          width: 52px;
+        }
+        .category-gallery {
+          grid-auto-columns: 88%;
+        }
+        .gallery-frame {
+          height: 340px;
+        }
+        .modal-box {
+          padding: 30px 22px;
+        }
+        .fab-enquire {
+          font-size: 0.8rem;
+          padding: 12px 14px;
+        }
+        .fab-call {
+          font-size: 0.8rem;
+          padding: 11px 13px;
+        }
+      }
+      /* small laptops / large tablets (901px - 1100px) */
+      @media (min-width: 901px) and (max-width: 1100px) {
+        .nav-links {
+          gap: 20px;
+          font-size: 0.85rem;
+        }
+        .hero-logo {
+          right: 3%;
+          width: clamp(220px, 26vw, 300px);
+        }
+        .hero-content {
+          max-width: 560px;
+        }
+        .footer-grid {
+          grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+          gap: 30px;
+        }
+      }
+      /* big desktop / TV screens (1600px and above): everything scales up a little */
+      @media (min-width: 1600px) {
+        :root {
+          --container: 1480px;
+        }
+        html {
+          font-size: 112%;
+        }
+        .gallery-frame {
+          height: 560px;
+        }
+      }
+      /* phones turned sideways (landscape) */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .hero {
+          min-height: auto;
+        }
+        .hero-content {
+          padding: 110px 0 60px;
+        }
+        .nav-links {
+          gap: 14px;
+          font-size: 1rem;
+          overflow-y: auto;
+          justify-content: flex-start;
+          padding-top: 80px;
+        }
+      }
+      /* touch screens (phone / tablet): turn off mouse-only effects */
+      @media (hover: none) {
+        .cursor-glow {
+          display: none;
+        }
+        .gallery-card:hover {
+          transform: none;
+        }
+      }
+      /* notch phones: keep floating buttons clear of the screen edge/home bar */
+      .fab-call,
+      .fab-enquire {
+        margin-bottom: env(safe-area-inset-bottom);
+      }
+      /* never allow sideways page scroll on any device */
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      /* people who prefer less motion get a calm version of the site */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ======================================================================
+     PRELOADER  (spinning cube at the start; hides itself automatically)
+     EDIT: change "Luxon Modular" text if you want
+     ====================================================================== -->
+    <div class="preloader" id="preloader">
+      <div class="pre-wrap">
+        <div class="pre-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pre-text">Luxon Modular</div>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+    <!-- gold bar at top that fills as you scroll -->
+    <div class="cursor-glow" id="glow"></div>
+    <!-- soft golden light following the mouse -->
+
+    <!-- ======================================================================
+     HEADER  — WhatsApp button lives here at the TOP
+     EDIT: menu names. Each href="#something" jumps to a section with id="something"
+     ====================================================================== -->
+    <header class="site-header" id="header">
+      <div class="container nav">
+        <!-- ADD YOUR IMAGE (LOGO): save your logo file as  images/logo.png  (original full-size file, don't resize/edit it).
+         The same file is reused in the hero and footer. -->
+        <a href="#" class="logo" aria-label="Luxon Modular home">
+          <img
+            src="Hero.jpeg"
+            alt="Luxon Modular logo"
+            width="512"
+            height="512"
+          />
+        </a>
+
+        <button
+          class="menu-button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#categories">Our Work</a></li>
+            <li><a href="#why">Why Luxon</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <!-- WHATSAPP (TOP) — number 7723888827 written as 917723888827 (91 = India code).
+               EDIT the text after "?text=" to change the pre-filled message (%20 means a space) -->
+              <a
+                class="nav-wa"
+                href="https://wa.me/917723888827?text=Hi%20Luxon%20Modular%2C%20I%20want%20to%20enquire%20about%20modular%20furniture."
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"
+                  />
+                </svg>
+                WhatsApp Us
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- CALL (BOTTOM) — "tel:" makes the phone dial directly. EDIT the number here if it changes -->
+    <a class="fab-call" href="tel:+917723888827" aria-label="Call us">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"
+        />
+      </svg>
+      Call Now
+    </a>
+
+    <!-- "data-open-modal" on ANY button/link makes it open the popup form -->
+    <button class="fab-enquire" data-open-modal>Request a Call Back</button>
+
+    <main>
+      <!-- ======================================================================
+     HERO  (the first big screen with floating cubes)
+     ====================================================================== -->
+      <section class="hero" id="top">
+        <!-- ADD YOUR IMAGE: hero background photo -> put file at  images/hero.jpg
+       (path is set in the CSS ".hero-bg" above) -->
+        <div class="hero-bg" data-parallax="0.25"></div>
+
+        <!-- glowing coloured blobs (decor). Change "background" colours if you like -->
+        <div
+          class="orb"
+          style="
+            width: 380px;
+            height: 380px;
+            background: #c9a227;
+            top: 8%;
+            left: -6%;
+          "
+        ></div>
+        <div
+          class="orb"
+          style="
+            width: 300px;
+            height: 300px;
+            background: #8a5a34;
+            bottom: 5%;
+            right: 10%;
+            animation-delay: -5s;
+          "
+        ></div>
+
+        <!-- floating 3D cubes are created automatically by the JavaScript at the bottom.
+       To have MORE/FEWER cubes change   makeCubes("floaters", 11)   in the script -->
+        <div class="floaters" id="floaters"></div>
+
+        <div class="container hero-content">
+          <!-- EDIT: small text above the heading -->
+          <p class="hero-label">Modular Kitchens · Wardrobes · Interiors</p>
+
+          <!-- EDIT: main heading (tagline 1). Each <span class="line"> animates up one after another -->
+          <h1 class="hero-title">
+            <span class="line"><span>Think Outside</span></span>
+            <span class="line"
+              ><span>the Box. <em class="gold">Build Inside.</em></span></span
+            >
+          </h1>
+
+          <!-- EDIT: tagline 2 -->
+          <p class="hero-text">Elevate Your Space with Luxon.</p>
+
+          <div class="hero-actions">
+            <button class="button" data-open-modal>Request a Call Back</button>
+            <a href="#categories" class="button button-light"
+              >Explore Our Work</a
+            >
+          </div>
+        </div>
+        <!-- BIG FLOATING LOGO (desktop/large tablets only; phones already show it in the header).
+       Uses the same file: images/logo.png -->
+        <div class="hero-logo" aria-hidden="true">
+          <img src="Hero.jpeg" alt="" width="1254" height="1254" />
+        </div>
+        <span class="scroll-indicator">Scroll to explore ↓</span>
+      </section>
+
+      <!-- ======================================================================
+     MOVING TAGLINE STRIP (scrolls sideways forever)
+     EDIT: change the sentences. Keep the text repeated so the loop looks seamless.
+     ====================================================================== -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Think Outside the Box. Build Inside.</span
+          ><span>Elevate Your Space with Luxon.</span>
+          <span>Think Outside the Box. Build Inside.</span
+          ><span>Elevate Your Space with Luxon.</span>
+          <span>Think Outside the Box. Build Inside.</span
+          ><span>Elevate Your Space with Luxon.</span>
+          <span>Think Outside the Box. Build Inside.</span
+          ><span>Elevate Your Space with Luxon.</span>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+     STATS (numbers count up when scrolled into view)
+     EDIT: change data-count="500" to your real number. The "+" is outside the span.
+     To add a 4th stat: copy one <article>, and change grid-template-columns in CSS ".stats-grid"
+     ====================================================================== -->
+      <section class="stats">
+        <div class="container stats-grid">
+          <article class="stat reveal">
+            <strong class="stat-number"
+              ><span data-count="500">0</span>+</strong
+            >
+            <p class="stat-label">Projects Completed</p>
+          </article>
+          <article class="stat reveal d1">
+            <strong class="stat-number"
+              ><span data-count="450">0</span>+</strong
+            >
+            <p class="stat-label">Happy Customers</p>
+          </article>
+          <article class="stat reveal d2">
+            <strong class="stat-number"><span data-count="10">0</span>+</strong>
+            <p class="stat-label">Years of Experience</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     ABOUT
+     ====================================================================== -->
+      <section id="about" class="section">
+        <div class="container about-grid">
+          <div class="reveal left">
+            <p class="eyebrow">About Luxon</p>
+            <!-- EDIT: heading -->
+            <h2 class="section-title">
+              Furniture that thinks <em class="gold">beyond the box.</em>
+            </h2>
+            <!-- EDIT: paragraphs -->
+            <p class="section-description">
+              At Luxon Modular we design spaces that work as beautifully as they
+              look — kitchens, wardrobes and interiors planned around the way
+              you live.
+            </p>
+            <p class="section-description">
+              From the first sketch to the final finish, we bring together smart
+              design, quality materials and skilled craftsmanship.
+            </p>
+            <div style="margin-top: 34px">
+              <button class="button" data-open-modal>
+                Talk to Our Designer
+              </button>
+            </div>
+          </div>
+
+          <!-- two photos that float up and down -->
+          <div class="about-visual reveal right">
+            <!-- ADD YOUR IMAGE: big photo -> images/about-1.jpg -->
+            <div class="about-card a">
+              <img
+                src="MODULAR KITCHENS\KITCHEN 1.jpg"
+                alt="Luxon modular kitchen"
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <!-- ADD YOUR IMAGE: small floating photo -> images/about-2.jpg -->
+            <div class="about-card b">
+              <img
+                src="T.V. UNIT\T.V. UNIT 11.jpg"
+                alt="Luxon wardrobe design"
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <!-- EDIT: the black floating badge -->
+            <div class="about-badge">
+              <strong>100%</strong>Custom made for you
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     FURNITURE CATEGORIES
+     ----------------------------------------------------------------------
+     Categories go DOWN the page. Inside each category, photos slide
+     SIDEWAYS (swipe on phone, scroll/drag on computer).
+
+     HOW TO ADD A PHOTO:
+       1. Copy one whole  <div class="gallery-card"> ... </div>  block
+       2. Paste it right after the last card of that category
+       3. Change   src="images/kitchens/k1.jpg"   to your file name
+       4. Change the caption text and the number "01 / 03" if you like
+
+     If the photo file is missing you simply see a dark empty box.
+     ====================================================================== -->
+      <section id="categories" class="section categories">
+        <div class="container">
+          <div class="category-intro reveal">
+            <p class="eyebrow">What we create</p>
+            <h2 class="section-title">Furniture for every space.</h2>
+            <p class="section-description">
+              Browse each collection by swiping or scrolling sideways.
+            </p>
+          </div>
+
+          <!-- ============ CATEGORY 01 — MODULAR KITCHENS ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">01</span>
+                <h3 class="category-title">Modular Kitchens</h3>
+                <!-- EDIT: category name -->
+              </div>
+              <p class="category-description">
+                Functional kitchens designed around the way you cook, organise
+                and live.
+              </p>
+              <!-- EDIT -->
+            </div>
+
+            <div class="category-gallery">
+              <!-- ===== PHOTO 1 ===== -->
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 1.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 01</span>
+                </div>
+              </div>
+              <!-- ===== PHOTO 2 ===== -->
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 2.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 02</span>
+                </div>
+              </div>
+              <!-- ===== PHOTO 3 ===== -->
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 3.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 4.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 5.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 6.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 7.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 8.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 9.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: MODULAR KITCHENS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MODULAR KITCHENS\KITCHEN 10.jpg"
+                    alt="Modern modular kitchen"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Modular Kitchen</span><span>01 / 10</span>
+                </div>
+              </div>
+              <!-- ADD MORE KITCHEN PHOTOS HERE (copy a gallery-card block above) -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 02 — WARDROBES & STORAGE ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">02</span>
+                <h3 class="category-title">Wardrobes &amp; Storage</h3>
+              </div>
+              <p class="category-description">
+                Smart storage that keeps your space organised without
+                compromising style.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 1.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 2.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 3.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 03</span>
+                </div>
+              </div>
+              <!-- ADD MORE WARDROBE PHOTOS HERE -->
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 4.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 5.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 6.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 7.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 8.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 9.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: WARDROBES, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="WARDROBES\WARDROBE 10.jpg"
+                    alt="Custom wardrobe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Custom Wardrobe</span><span>02 / 10</span>
+                </div>
+              </div>
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 03 — TV UNITS ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">03</span>
+                <h3 class="category-title">TV Units</h3>
+              </div>
+              <p class="category-description">
+                Clean, practical entertainment units that bring technology into
+                your room.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UINIT 2.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UINIT 3.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 1.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 4.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 5.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 6.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 7.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 8.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 9.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: TV UNITS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="T.V. UNIT\T.V. UNIT 10.jpg"
+                    alt="Custom TV unit"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>TV Unit</span><span>03 / 10</span>
+                </div>
+              </div>
+
+              <!-- ADD MORE TV UNIT PHOTOS HERE -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 04 — LIVING ROOMS ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">04</span>
+                <h3 class="category-title">Living Rooms</h3>
+              </div>
+              <p class="category-description">
+                Elegant living spaces made for conversation, comfort and
+                connection.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 1.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 2.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 3.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 4.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 5.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 6.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 7.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 8.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 9.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: LIVING ROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="LIVING ROOMS\L.R. 10.jpg"
+                    alt="Living room furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Living Room</span><span>04 / 10</span>
+                </div>
+              </div>
+              <!-- ADD MORE LIVING ROOM PHOTOS HERE -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 05 — BEDROOMS ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">05</span>
+                <h3 class="category-title">Bedrooms</h3>
+              </div>
+              <p class="category-description">
+                Calm, comfortable bedroom furniture designed for everyday
+                living.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 1.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 2.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 3.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 4.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 5.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 6.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 7.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 8.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 9.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: BEDROOMS, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="MASTER BEDROOMS\BED 10.jpg"
+                    alt="Bedroom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Bedroom</span><span>05 / 10</span>
+                </div>
+              </div>
+              <!-- ADD MORE BEDROOM PHOTOS HERE -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 06 — OFFICE & CORPORATE ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">06</span>
+                <h3 class="category-title">Office &amp; Corporate</h3>
+              </div>
+              <p class="category-description">
+                Professional workspaces designed for productivity and
+                collaboration.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 1.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 2.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 3.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 4.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 5.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 6.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 7.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 8.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 9.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: OFFICE, PHOTO 3) -->
+                  <img
+                    class="gallery-image"
+                    src="CORPORATE FURNITURE\CORPORATE 10.jpg"
+                    alt="Office furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Workspace</span><span>06 / 10</span>
+                </div>
+              </div>
+              <!-- ADD MORE OFFICE PHOTOS HERE -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- ============ CATEGORY 07 — CUSTOM FURNITURE ============ -->
+          <article class="category-section reveal">
+            <div class="category-top">
+              <div class="category-meta">
+                <span class="category-number">07</span>
+                <h3 class="category-title">Dining Spaces</h3>
+              </div>
+              <p class="category-description">
+                Thoughtfully designed Dining Spaces that bring style, comfort,
+                and functionality to every meal.
+              </p>
+            </div>
+
+            <div class="category-gallery">
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 1) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 1.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 01</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 2.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 02</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 3.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 03</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 4.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 04</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 5.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 05</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 6.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 06</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 7.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 07</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 8.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 08</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 9.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 09</span>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-frame">
+                  <!-- ADD YOUR IMAGE HERE (CATEGORY: CUSTOM FURNITURE, PHOTO 2) -->
+                  <img
+                    class="gallery-image"
+                    src="Dining Spaces\DINING 10.jpg"
+                    alt="Custom furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="gallery-caption">
+                  <span>Dining Spaces</span><span>07 / 10</span>
+                </div>
+              </div>
+              <!-- ADD MORE CUSTOM FURNITURE PHOTOS HERE -->
+            </div>
+            <p class="gallery-scroll-note">Swipe / scroll right →</p>
+          </article>
+
+          <!-- TO ADD A NEW CATEGORY: copy one whole <article class="category-section"> ... </article>
+         block, paste it here, then change the number, title, description and image paths. -->
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     WHY CHOOSE US
+     EDIT: titles and texts. To add a 5th point copy one <article class="why-item">.
+     ====================================================================== -->
+      <section id="why" class="section">
+        <div class="container why-grid">
+          <div class="reveal left">
+            <p class="eyebrow">Why choose us</p>
+            <h2 class="section-title">We believe in solutions.</h2>
+            <p class="section-description">
+              We solve every corner of our client's space — nothing left to
+              chance.
+            </p>
+          </div>
+
+          <div class="why-list">
+            <article class="why-item reveal">
+              <span class="why-number">01</span>
+              <div>
+                <h3 class="why-title">Delivery On Time</h3>
+                <p class="why-text">
+                  Beautiful furniture takes time to build, but it arrives at
+                  your home right when we promise.
+                </p>
+              </div>
+            </article>
+            <article class="why-item reveal d1">
+              <span class="why-number">02</span>
+              <div>
+                <h3 class="why-title">Quality Materials</h3>
+                <p class="why-text">
+                  Materials and finishes that balance beauty, durability and
+                  everyday practicality.
+                </p>
+              </div>
+            </article>
+            <article class="why-item reveal d2">
+              <span class="why-number">03</span>
+              <div>
+                <h3 class="why-title">Attention to Detail</h3>
+                <p class="why-text">
+                  From hardware to finishing touches, every element gets the
+                  attention it deserves.
+                </p>
+              </div>
+            </article>
+            <article class="why-item reveal d3">
+              <span class="why-number">04</span>
+              <div>
+                <h3 class="why-title">One Team, One Vision</h3>
+                <p class="why-text">
+                  We stay involved from concept to installation so your vision
+                  stays consistent.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     PROCESS (4 steps) — EDIT titles/texts
+     ====================================================================== -->
+      <section id="process" class="section process">
+        <div class="container">
+          <p class="eyebrow reveal">How it works</p>
+          <h2 class="section-title reveal">From idea to installation.</h2>
+          <div class="process-grid">
+            <article class="process-item reveal">
+              <span class="process-number">01</span>
+              <h3 class="process-title">Discuss</h3>
+              <p class="process-text">
+                Tell us about your space, requirements, preferences and budget.
+              </p>
+            </article>
+            <article class="process-item reveal d1">
+              <span class="process-number">02</span>
+              <h3 class="process-title">Design</h3>
+              <p class="process-text">
+                We develop a thoughtful furniture solution around your space.
+              </p>
+            </article>
+            <article class="process-item reveal d2">
+              <span class="process-number">03</span>
+              <h3 class="process-title">Craft</h3>
+              <p class="process-text">
+                Our team turns the design into carefully crafted furniture.
+              </p>
+            </article>
+            <article class="process-item reveal d3">
+              <span class="process-number">04</span>
+              <h3 class="process-title">Install</h3>
+              <p class="process-text">
+                We deliver and install your furniture, ready for you to enjoy.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     TESTIMONIAL — EDIT: replace with a real client review and name
+     ====================================================================== -->
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow reveal" style="text-align: center">
+            Client stories
+          </p>
+          <div class="testimonial reveal">
+            <div class="quote-mark">“</div>
+            <blockquote class="quote">
+              They understood exactly what we wanted and transformed our space
+              into something that feels completely ours.
+            </blockquote>
+            <p class="customer">— Happy Client · Residential Project</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+     CONTACT / CALL-TO-ACTION (id="contact" is where the menu "Contact" jumps)
+     ====================================================================== -->
+      <section id="contact" class="cta">
+        <div class="floaters" id="floaters2"></div>
+        <!-- more floating cubes -->
+        <div class="container">
+          <h2 class="cta-title reveal">
+            Elevate Your Space <em class="gold">with Luxon.</em>
+          </h2>
+          <p class="cta-text reveal d1">
+            Have a kitchen, home or office in mind? Share your name and number
+            and we'll call you back — or message us directly on WhatsApp.
+          </p>
+          <div class="cta-actions reveal d2">
+            <!-- opens popup form -->
+            <button class="button" data-open-modal>Request a Call Back</button>
+            <!-- direct WhatsApp redirect -->
+            <a
+              class="button button-wa"
+              href="https://wa.me/917723888827?text=Hi%20Luxon%20Modular%2C%20I%20want%20to%20enquire%20about%20modular%20furniture."
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"
+                />
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+     FOOTER — Calling number lives here at the BOTTOM
+     EDIT: email, Instagram, Facebook links and numbers
+     ====================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <!-- ADD YOUR IMAGE (LOGO): same file  images/logo.png -->
+            <img
+              class="footer-logo-img"
+              src="Hero.jpeg"
+              alt="Luxon Modular logo"
+              width="1254"
+              height="1254"
+              loading="lazy"
+            />
+            <p class="footer-description">
+              Think Outside the Box. Build Inside. Thoughtfully designed modular
+              furniture for homes, offices and spaces made for living.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="#about">About</a></li>
+              <li><a href="#categories">Our Work</a></li>
+              <li><a href="#why">Why Luxon</a></li>
+              <li><a href="#process">Process</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Connect</h2>
+            <ul class="footer-links">
+              <!-- EMAIL: opens the visitor's email app -->
+              <li>
+                <a href="mailto:luxonmodular@gmail.com"
+                  >luxonmodular@gmail.com</a
+                >
+              </li>
+              <!-- INSTAGRAM: username = luxonmodular -->
+              <li>
+                <a
+                  href="https://instagram.com/luxonmodular"
+                  target="_blank"
+                  rel="noopener"
+                  >Instagram · @luxonmodular</a
+                >
+              </li>
+              <!-- FACEBOOK: currently a search link. EDIT: replace with your real page link
+               e.g. https://www.facebook.com/yourpagename -->
+              <li>
+                <a
+                  href="https://www.facebook.com/search/top?q=LUXON%20Modular%20Kitchen"
+                  target="_blank"
+                  rel="noopener"
+                  >Facebook · LUXON Modular Kitchen</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://luxonmodular.com"
+                  target="_blank"
+                  rel="noopener"
+                  >luxonmodular.com</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Call Us</h2>
+            <!-- CALL (BOTTOM): direct calling number 7723888827 -->
+            <a class="footer-call" href="tel:+917723888827"
+              >📞 +91 77238 88827</a
+            >
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Luxon Modular. All rights reserved.</span>
+          <span>Think Outside the Box. Build Inside.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+     POPUP: CALL-BACK / ENQUIRY FORM
+     Visitor can either
+       (a) fill Name + Number  -> "Request Call Back"  (saved, see SETTINGS in script), or
+       (b) click "Chat directly on WhatsApp" -> opens WhatsApp chat instantly.
+     ====================================================================== -->
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-box">
+        <button class="modal-close" aria-label="Close" data-close-modal>
+          ×
+        </button>
+
+        <div class="modal-head">
+          <h3 id="modal-title">Get a free call back</h3>
+          <!-- EDIT -->
+          <p class="sub">
+            Leave your name and number — our team will call you shortly.
+          </p>
+          <!-- EDIT -->
+        </div>
+
+        <form id="enquiry-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your Name</label
+            ><input
+              id="f-name"
+              name="name"
+              type="text"
+              placeholder="e.g. Rahul Sharma"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="field">
+            <label for="f-phone">Mobile Number</label
+            ><input
+              id="f-phone"
+              name="phone"
+              type="tel"
+              inputmode="numeric"
+              placeholder="10-digit mobile number"
+              required
+              autocomplete="tel"
+            />
+          </div>
+          <div class="field">
+            <label for="f-msg">Requirement (optional)</label
+            ><input
+              id="f-msg"
+              name="message"
+              type="text"
+              placeholder="Kitchen, wardrobe, full home…"
+            />
+          </div>
+          <button class="button" type="submit">Request Call Back</button>
+        </form>
+
+        <div class="or">or</div>
+
+        <!-- direct WhatsApp redirect (the script adds the visitor's name to the message) -->
+        <a
+          class="button button-wa wa-direct"
+          id="wa-direct"
+          href="https://wa.me/917723888827?text=Hi%20Luxon%20Modular%2C%20I%20want%20to%20enquire."
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"
+            />
+          </svg>
+          Chat directly on WhatsApp
+        </a>
+
+        <!-- shown after the form is submitted -->
+        <div class="thanks">
+          <div class="tick">✓</div>
+          <h3>Thank you!</h3>
+          <p class="sub" style="margin-bottom: 0">
+            We've received your details and will call you back soon.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ======================================================================
+   JAVASCRIPT = the BEHAVIOUR (animations, popup, counters).
+   Only the SETTINGS block below usually needs editing.
+   ====================================================================== */
+
+      /* ---------------------------- SETTINGS ---------------------------- */
+      const WHATSAPP_NUMBER = "917723888827"; // WhatsApp number with country code (91) — used in popup
+      const CALL_NUMBER = "+917723888827"; // calling number (for reference; links are written in the HTML above)
+
+      /* SAVING ENQUIRIES (name + number)
+   A plain website cannot store data by itself. Two options:
+   1) Leave FORM_ENDPOINT empty ""  -> details are only saved in the visitor's own browser (not visible to you).
+   2) Create a FREE form at formspree.io (it emails you every enquiry), copy the form URL
+      and paste it between the quotes below. Example: "https://formspree.io/f/abcdwxyz"  */
+      const FORM_ENDPOINT = "https://formspree.io/f/moedzrqb";
+
+      /* Popup auto-opens once per visit after this many milliseconds (15000 = 15 sec). Set 0 to disable. */
+      const AUTO_POPUP_MS = 15000;
+
+      /* ------------------ FLOATING 3D CUBES (hero + contact) ------------------ */
+      /* makeCubes("element-id", how-many-cubes) — they get random size, speed and position */
+      function makeCubes(id, n) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        for (let i = 0; i < n; i++) {
+          const s = 24 + Math.random() * 70; // cube size in px
+          const d = document.createElement("div");
+          d.className = "cube";
+          d.style.cssText = `--s:${s}px;width:${s}px;height:${s}px;left:${Math.random() * 95}%;top:${Math.random() * 90}%;
+      animation-duration:${14 + Math.random() * 18}s,${5 + Math.random() * 6}s;
+      animation-delay:${-Math.random() * 10}s,${-Math.random() * 6}s;opacity:${0.35 + Math.random() * 0.5}`;
+          d.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i>";
+          box.appendChild(d);
+        }
+      }
+      makeCubes("floaters", 11); // 11 cubes in the hero — change the number to taste
+      makeCubes("floaters2", 7); // 7 cubes in the contact section
+
+      /* cubes drift slightly when the mouse moves over the hero */
+      document.querySelector(".hero").addEventListener("mousemove", (e) => {
+        const x = e.clientX / innerWidth - 0.5,
+          y = e.clientY / innerHeight - 0.5;
+        document.getElementById("floaters").style.transform =
+          `translate(${x * -40}px,${y * -40}px)`;
+      });
+
+      /* ------------------ PRELOADER, STICKY HEADER, PROGRESS BAR, PARALLAX ------------------ */
+      window.addEventListener("load", () =>
+        setTimeout(
+          () => document.getElementById("preloader").classList.add("done"),
+          700,
+        ),
+      );
+
+      const header = document.getElementById("header");
+      const prog = document.getElementById("progress");
+      const par = document.querySelector("[data-parallax]");
+      function onScroll() {
+        const y = scrollY,
+          h = document.documentElement.scrollHeight - innerHeight;
+        header.classList.toggle("scrolled", y > 60); // dark header after scrolling
+        prog.style.width = (y / h) * 100 + "%"; // gold progress bar
+        if (par && y < innerHeight * 1.2)
+          par.style.transform = `translateY(${y * 0.25}px) scale(1.05)`; // hero photo moves slower
+      }
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* golden glow that follows the mouse */
+      const glow = document.getElementById("glow");
+      addEventListener("mousemove", (e) => {
+        glow.style.opacity = 1;
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      });
+
+      /* ------------------ MOBILE MENU (☰ button) ------------------ */
+      const mb = document.querySelector(".menu-button"),
+        nl = document.querySelector(".nav-links");
+      mb.addEventListener("click", () => {
+        const o = nl.classList.toggle("active");
+        mb.setAttribute("aria-expanded", o);
+        mb.textContent = o ? "✕" : "☰";
+      });
+      nl.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          nl.classList.remove("active");
+          mb.textContent = "☰";
+        }),
+      );
+
+      /* ------------------ SIDEWAYS GALLERIES ------------------ */
+      /* mouse wheel scrolls the gallery sideways; click-and-drag also works */
+      document.querySelectorAll(".category-gallery").forEach((g) => {
+        g.addEventListener(
+          "wheel",
+          (e) => {
+            const atStart = g.scrollLeft <= 0 && e.deltaY < 0;
+            const atEnd =
+              g.scrollLeft + g.clientWidth >= g.scrollWidth - 2 && e.deltaY > 0;
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !atStart && !atEnd) {
+              e.preventDefault();
+              g.scrollLeft += e.deltaY;
+            }
+          },
+          { passive: false },
+        );
+        let down = false,
+          sx = 0,
+          sl = 0;
+        g.addEventListener("mousedown", (e) => {
+          down = true;
+          sx = e.pageX;
+          sl = g.scrollLeft;
+          g.style.scrollSnapType = "none";
+        });
+        addEventListener("mouseup", () => {
+          down = false;
+          g.style.scrollSnapType = "";
+        });
+        g.addEventListener("mousemove", (e) => {
+          if (!down) return;
+          e.preventDefault();
+          g.scrollLeft = sl - (e.pageX - sx);
+        });
+      });
+      /* if a photo file is missing, hide the broken-image icon (shows the dark box instead) */
+      document.querySelectorAll(".gallery-image").forEach((img) =>
+        img.addEventListener("error", () => {
+          img.style.visibility = "hidden";
+        }),
+      );
+
+      /* ------------------ SCROLL REVEAL + COUNTING NUMBERS ------------------ */
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            en.target.classList.add("show");
+            en.target.querySelectorAll("[data-count]").forEach(countUp);
+            io.unobserve(en.target);
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      function countUp(el) {
+        const target = +el.dataset.count;
+        let n = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const id = setInterval(() => {
+          n += step;
+          if (n >= target) {
+            n = target;
+            clearInterval(id);
+          }
+          el.textContent = n;
+        }, 25);
+      }
+
+      /* buttons gently follow the mouse (magnetic effect) */
+      document.querySelectorAll(".button").forEach((b) => {
+        b.addEventListener("mousemove", (e) => {
+          const r = b.getBoundingClientRect();
+          b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.15}px,${(e.clientY - r.top - r.height / 2) * 0.25 - 3}px)`;
+        });
+        b.addEventListener("mouseleave", () => (b.style.transform = ""));
+      });
+
+      /* ------------------ POPUP FORM ------------------ */
+      const modal = document.getElementById("modal"),
+        form = document.getElementById("enquiry-form");
+      const openModal = () => {
+        modal.classList.remove("sent");
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("f-name").focus(), 400);
+      };
+      const closeModal = () => modal.classList.remove("open");
+      document
+        .querySelectorAll("[data-open-modal]")
+        .forEach((b) => b.addEventListener("click", openModal)); // any button with data-open-modal
+      document
+        .querySelectorAll("[data-close-modal]")
+        .forEach((b) => b.addEventListener("click", closeModal));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      }); // click outside closes
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      }); // Esc closes
+
+      /* auto-open once per visit */
+      try {
+        if (AUTO_POPUP_MS > 0 && !sessionStorage.getItem("luxonPopup")) {
+          setTimeout(() => {
+            if (!modal.classList.contains("open")) {
+              openModal();
+              sessionStorage.setItem("luxonPopup", "1");
+            }
+          }, AUTO_POPUP_MS);
+        }
+      } catch (e) {}
+
+      /* WhatsApp button inside popup: adds the visitor's name to the message as they type */
+      const nameEl = document.getElementById("f-name"),
+        waDirect = document.getElementById("wa-direct");
+      nameEl.addEventListener("input", () => {
+        const t = `Hi Luxon Modular, I'm ${nameEl.value.trim() || "interested"} and I want to enquire about modular furniture.`;
+        waDirect.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+      });
+
+      /* Form submit: checks name + 10-digit number, saves, shows thank-you */
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const phone = form.phone.value.replace(/\D/g, "").slice(-10);
+        const msg = form.message.value.trim();
+        if (name.length < 2) {
+          nameEl.focus();
+          nameEl.style.borderColor = "#d33";
+          return;
+        }
+        if (phone.length !== 10) {
+          form.phone.focus();
+          form.phone.style.borderColor = "#d33";
+          return;
+        }
+
+        const lead = {
+          name,
+          phone,
+          message: msg,
+          time: new Date().toISOString(),
+          page: location.href,
+        };
+
+        /* 1) keep a copy in this browser */
+        try {
+          const all = JSON.parse(localStorage.getItem("luxonLeads") || "[]");
+          all.push(lead);
+          localStorage.setItem("luxonLeads", JSON.stringify(all));
+        } catch (e) {}
+
+        /* 2) send to YOU (only if FORM_ENDPOINT above is filled) */
+        if (FORM_ENDPOINT) {
+          try {
+            await fetch(FORM_ENDPOINT, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(lead),
+            });
+          } catch (e) {}
+        }
+
+        modal.classList.add("sent");
+        form.reset();
+        setTimeout(closeModal, 3500);
+      });
+    </script>
+  </body>
+</html>
